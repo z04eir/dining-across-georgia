@@ -91,3 +91,7 @@ footer{color:var(--mute);font-size:13px}
 .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:40;padding:16px;cursor:zoom-out}.lightbox.open{display:grid}.lightbox img{max-width:100%;max-height:92vh;border-radius:12px}
 @media(max-width:600px){.top{align-items:start}.legend{font-size:12px;gap:8px}.stamp{font-size:32px}}
 @media(prefers-reduced-motion:reduce){#wheel,#panel{transition:none}}
+
+#map .pulse{fill:none;stroke:#ff8a00;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none;animation:pulse 1.4s ease-out both}
+@keyframes pulse{0%{stroke-width:0;stroke-opacity:0;filter:drop-shadow(0 0 0 #ff8a00)}35%{stroke-width:7;stroke-opacity:1;filter:drop-shadow(0 0 10px #ffb347)}100%{stroke-width:2.5;stroke-opacity:1;filter:drop-shadow(0 0 3px #ff8a00)}}
+@media(prefers-reduced-motion:reduce){#map .pulse{animation:none;filter:drop-shadow(0 0 3px #ff8a00)}}

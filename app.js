@@ -130,7 +130,7 @@ function paintMap(){
 }
 $("zin").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1.6);
 $("zout").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1/1.6);
-$("zre").onclick = () => zoom && svg.transition().call(zoom.transform, d3.zoomIdentity);
+$("zre").onclick = () => { clearPulse(); zoom && svg.transition().call(zoom.transform, d3.zoomIdentity); };
 // Zoom the map onto one country. For countries in several pieces (USA, France...), frame the biggest piece.
 function zoomToCountry(cid){
  const f = featById[cid]; if (!zoom || !f) return Promise.resolve();
@@ -148,10 +148,18 @@ function zoomToCountry(cid){
 async function flyToCountry(cid){
  const box = document.querySelector(".mapbox"), r = box.getBoundingClientRect();
  if (r.top < 0 || r.bottom > innerHeight) { box.scrollIntoView({behavior:"smooth", block:"center"}); await new Promise(r => setTimeout(r, 500)); }
+ clearPulse();
  await zoomToCountry(cid);
  paths && paths.classed("sel", d => d.id === cid);
- setTimeout(() => openCountry(cid), 350);
+ pulseCountry(cid);
+ setTimeout(() => openCountry(cid), 450);
 }
+// Bright orange outline that flares once, then stays as a steady outline.
+function pulseCountry(cid){
+ const f = featById[cid]; if (!f || !gPath) return;
+ g.append("path").attr("class", "pulse").attr("d", gPath(f));
+}
+function clearPulse(){ g.selectAll(".pulse").remove(); }
 
 /* ---------- panel ---------- */
 let curC = null, curTab = "";
