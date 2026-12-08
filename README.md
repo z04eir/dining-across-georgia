@@ -1,4 +1,4 @@
-# eat the world without leaving georgia
+# the world is my oyster and i am gonna eat it
 
 Zoheir's map of the most authentic international restaurants around metro Atlanta and Athens.
 Zoheir's reviews are a public food blog. Friends can sign in (Google or an email link) and keep
