@@ -32,10 +32,9 @@
   const cp = document.createElementNS(NS, "clipPath"); cp.id = "bdayClip";
   const cpp = document.createElementNS(NS, "path"); cpp.setAttribute("d", d); cp.appendChild(cpp); defs.appendChild(cp);
   const img = document.createElementNS(NS, "image");
-  img.setAttribute("href", "birthday/photo.jpg"); img.setAttribute("class", "bdayimg");
-  // Photo is 390x695; her face is centred at about (63%, 29%). Put the face in the middle of India, a bit enlarged.
-  const w = (x1 - x0) * 1.1, h = w * 695 / 390, cx = x0 + (x1 - x0) * 0.42, cy = y0 + (y1 - y0) * 0.36;
-  img.setAttribute("x", cx - 0.63 * w); img.setAttribute("y", cy - 0.29 * h); img.setAttribute("width", w); img.setAttribute("height", h);
+  img.setAttribute("href", "birthday/india.jpg"); img.setAttribute("class", "bdayimg");
+  // india.jpg is pre-composed to India's mainland outline (scripts/birthday_compose.py), so it maps straight onto the bounds.
+  img.setAttribute("x", x0); img.setAttribute("y", y0); img.setAttribute("width", x1 - x0); img.setAttribute("height", y1 - y0);
   img.setAttribute("preserveAspectRatio", "none"); img.setAttribute("clip-path", "url(#bdayClip)");
   const india = document.querySelector(`#map path[data-id="${INDIA}"]`);
   india.parentNode.insertBefore(img, india.nextSibling);
