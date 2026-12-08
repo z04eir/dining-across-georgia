@@ -27,7 +27,7 @@ These rules live in the database itself (`supabase/schema.sql`), not just in the
 2. Put the Supabase project URL and anon public key in `config.js`.
 3. In Supabase > Authentication > URL Configuration, set the Site URL to the Vercel address and add it under Redirect URLs.
 4. Zoheir signs in on the live site first, then runs `supabase/set_owner.sql`.
-5. Upload the old photos to the `blog` bucket under `migrated/`, then run `supabase/import_reviews.sql`.
+5. Run `supabase/import_reviews.sql`. Photos from the old map live in `migrated/` and are served with the site.
 
 ## Restaurant list format (`data.js`)
 

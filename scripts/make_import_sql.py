@@ -1,6 +1,6 @@
 """Turns the reviews exported from the old Claude artifact into SQL for Supabase.
 Usage: python3 scripts/make_import_sql.py > supabase/import_reviews.sql
-Photos are expected in the public "blog" bucket at migrated/<photo id>.jpg."""
+Photos live in the repo at migrated/<photo id>.jpg and are served with the site."""
 import json, pathlib
 
 src = pathlib.Path(__file__).with_name("reviews-from-artifact.json")

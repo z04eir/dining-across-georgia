@@ -31,6 +31,7 @@ const who = () => view === "mine" && isFriend() ? "you" : OWNER_NAME;
 
 function photoUrl(path, owner){
  if (!sb || !path) return "";
+ if (path.startsWith("migrated/")) return path;   // photos moved from the old map, served with the site
  if (owner) return sb.storage.from("blog").getPublicUrl(path).data.publicUrl;
  return signed[path] || "";
 }
@@ -239,7 +240,7 @@ async function shrink(file){
  } catch { return file; }
 }
 const bucket = () => isOwner() ? "blog" : "private";
-async function cleanupPhotos(list){ if (list.length) try { await sb.storage.from(bucket()).remove(list); } catch {} }
+async function cleanupPhotos(list){ list = list.filter(p => !p.startsWith("migrated/")); if (list.length) try { await sb.storage.from(bucket()).remove(list); } catch {} }
 $("fPh").onchange = async e => {
  const files = [...e.target.files]; if (!files.length) return;
  $("fSave").disabled = true;
