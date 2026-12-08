@@ -42,5 +42,10 @@
  }
  window.onMapReady = paint;
  if (window.mapApi && mapApi.ready()) paint();
- b.querySelector("button").onclick = () => window.mapApi && mapApi.fly(INDIA, "Kerala");
+ b.querySelector("button").onclick = async () => {
+  if (!window.mapApi) return;
+  await mapApi.fly(INDIA, "Kerala");
+  // Bring the Kerala tab and its spots into view in the panel.
+  setTimeout(() => { const t = document.querySelector('#panel .tabs .on'); if (t) { t.scrollIntoView({ block: "start", inline: "center", behavior: "smooth" }); } }, 700);
+ };
 })();
