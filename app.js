@@ -128,7 +128,10 @@ function zoomToCountry(cid){
  if (f.geometry.type === "MultiPolygon") shape = f.geometry.coordinates.map(c => ({type:"Polygon", coordinates:c})).reduce((a,b) => gPath.area(b) > gPath.area(a) ? b : a);
  const [[x0,y0],[x1,y1]] = gPath.bounds(shape), el = $("map"), W = el.clientWidth, H = el.clientHeight;
  const k = Math.max(1, Math.min(8, 0.55 / Math.max((x1-x0)/W, (y1-y0)/H)));
- const t = d3.zoomIdentity.translate(W/2, H/2).scale(k).translate(-(x0+x1)/2, -(y0+y1)/2);
+ // On wide screens the details panel covers the right side, so centre the country in the part left uncovered.
+ const mr = el.getBoundingClientRect(), panelLeft = innerWidth - Math.min(520, innerWidth);
+ const cx = innerWidth > 900 && panelLeft < mr.right ? Math.max(W*0.25, (panelLeft - mr.left) / 2) : W/2;
+ const t = d3.zoomIdentity.translate(cx, H/2).scale(k).translate(-(x0+x1)/2, -(y0+y1)/2);
  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
  return new Promise(res => svg.transition().duration(reduce ? 0 : 1100).ease(d3.easeCubicInOut).call(zoom.transform, t).on("end interrupt", res));
 }
