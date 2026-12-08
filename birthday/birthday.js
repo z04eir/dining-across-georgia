@@ -18,7 +18,7 @@
 
  const b = document.createElement("div");
  b.className = "bday";
- b.innerHTML = `<span class="em" aria-hidden="true">🌴🎂</span><div><div class="ml" lang="ml">ജന്മദിനാശംസകൾ</div><h2>Happy Birthday, ${NAME}!</h2></div><button type="button">Find her on the map</button>`;
+ b.innerHTML = `<span class="em" aria-hidden="true">🌴🎂</span><div><div class="ml" lang="ml">ജന്മദിനാശംസകൾ</div><h2>Happy Birthday, ${NAME}!</h2></div><button type="button">Find her on the map 🌴</button>`;
  const top = document.querySelector("header .top");
  top.parentNode.insertBefore(b, top.nextSibling);
 
@@ -42,5 +42,5 @@
  }
  window.onMapReady = paint;
  if (window.mapApi && mapApi.ready()) paint();
- b.querySelector("button").onclick = () => window.mapApi && mapApi.fly(INDIA);
+ b.querySelector("button").onclick = () => window.mapApi && mapApi.fly(INDIA, "Kerala");
 })();

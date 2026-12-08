@@ -132,7 +132,7 @@ function paintMap(){
 $("zin").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1.6);
 $("zout").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1/1.6);
 // Small hooks for add-ons such as birthday/birthday.js.
-window.mapApi = { feature: id => featById[id], path: () => gPath, ready: () => !!paths, fly: id => flyToCountry(id) };
+window.mapApi = { feature: id => featById[id], path: () => gPath, ready: () => !!paths, fly: (id, tab) => flyToCountry(id, tab) };
 $("zre").onclick = () => { clearPulse(); zoom && svg.transition().call(zoom.transform, d3.zoomIdentity); };
 // Zoom the map onto one country. For countries in several pieces (USA, France...), frame the biggest piece.
 function zoomToCountry(cid){
@@ -140,7 +140,7 @@ function zoomToCountry(cid){
  let shape = f;
  if (f.geometry.type === "MultiPolygon") shape = f.geometry.coordinates.map(c => ({type:"Polygon", coordinates:c})).reduce((a,b) => gPath.area(b) > gPath.area(a) ? b : a);
  const [[x0,y0],[x1,y1]] = gPath.bounds(shape), el = $("map"), W = el.clientWidth, H = el.clientHeight;
- const k = Math.max(1, Math.min(14, 0.55 / Math.max((x1-x0)/W, (y1-y0)/H)));
+ const k = Math.max(1, Math.min(14, 0.42 / Math.max((x1-x0)/W, (y1-y0)/H)));
  // On wide screens the details panel covers the right side, so centre the country in the part left uncovered.
  const mr = el.getBoundingClientRect(), panelLeft = innerWidth - Math.min(520, innerWidth);
  const cx = innerWidth > 900 && panelLeft < mr.right ? Math.max(W*0.25, (panelLeft - mr.left) / 2) : W/2;
@@ -148,14 +148,14 @@ function zoomToCountry(cid){
  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
  return new Promise(res => svg.transition().duration(reduce ? 0 : 1100).ease(d3.easeCubicInOut).call(zoom.transform, t).on("end interrupt", res));
 }
-async function flyToCountry(cid){
+async function flyToCountry(cid, tab){
  const box = document.querySelector(".mapbox"), r = box.getBoundingClientRect();
  if (r.top < 0 || r.bottom > innerHeight) { box.scrollIntoView({behavior:"smooth", block:"center"}); await new Promise(r => setTimeout(r, 500)); }
  clearPulse();
  await zoomToCountry(cid);
  paths && paths.classed("sel", d => d.id === cid);
  pulseCountry(cid);
- setTimeout(() => openCountry(cid), 450);
+ setTimeout(() => openCountry(cid, tab), 450);
 }
 // Bright orange outline that flares once, then stays as a steady outline.
 function pulseCountry(cid){
@@ -166,8 +166,8 @@ function clearPulse(){ g.selectAll(".pulse").remove(); }
 
 /* ---------- panel ---------- */
 let curC = null, curTab = "";
-function openCountry(cid){
- curC = cid; curTab = ""; renderPanel();
+function openCountry(cid, tab){
+ curC = cid; curTab = tab || ""; renderPanel();
  const p = $("panel"); p.classList.add("open"); p.setAttribute("aria-hidden","false"); p.scrollTop = 0;
  paths && paths.classed("sel", d => d.id === cid);
  setTimeout(() => p.querySelector(".x")?.focus(), 50);
