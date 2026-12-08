@@ -85,7 +85,7 @@ $("halal").addEventListener("input", () => { paintMap(); if (curC) renderPanel()
 
 /* ---------- map ---------- */
 const svg = d3.select("#map"), g = svg.append("g");
-let paths, dots, zoom;
+let paths, dots, zoom, gPath, featById = {};
 async function drawMap(){
  try {
   const topo = await (await fetch("world.json")).json();
@@ -93,7 +93,7 @@ async function drawMap(){
   feats.forEach(f => { if (f.id === "376") { f.id = "275"; f.properties.name = "Palestine"; } });
   const el = $("map"), W = el.clientWidth, H = el.clientHeight;
   const proj = d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]], {type:"FeatureCollection",features:feats});
-  const path = d3.geoPath(proj);
+  const path = d3.geoPath(proj); gPath = path; feats.forEach(f => featById[f.id] = f);
   paths = g.selectAll("path").data(feats).join("path").attr("d", path)
    .attr("data-id", d => d.id).on("click", (e,d) => byId[d.id] && openCountry(d.id))
    .on("mousemove", (e,d) => tip(e, d)).on("mouseleave", () => $("tip").style.opacity = 0);
@@ -121,6 +121,24 @@ function paintMap(){
 $("zin").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1.6);
 $("zout").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1/1.6);
 $("zre").onclick = () => zoom && svg.transition().call(zoom.transform, d3.zoomIdentity);
+// Zoom the map onto one country. For countries in several pieces (USA, France...), frame the biggest piece.
+function zoomToCountry(cid){
+ const f = featById[cid]; if (!zoom || !f) return Promise.resolve();
+ let shape = f;
+ if (f.geometry.type === "MultiPolygon") shape = f.geometry.coordinates.map(c => ({type:"Polygon", coordinates:c})).reduce((a,b) => gPath.area(b) > gPath.area(a) ? b : a);
+ const [[x0,y0],[x1,y1]] = gPath.bounds(shape), el = $("map"), W = el.clientWidth, H = el.clientHeight;
+ const k = Math.max(1, Math.min(8, 0.55 / Math.max((x1-x0)/W, (y1-y0)/H)));
+ const t = d3.zoomIdentity.translate(W/2, H/2).scale(k).translate(-(x0+x1)/2, -(y0+y1)/2);
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ return new Promise(res => svg.transition().duration(reduce ? 0 : 1100).ease(d3.easeCubicInOut).call(zoom.transform, t).on("end interrupt", res));
+}
+async function flyToCountry(cid){
+ const box = document.querySelector(".mapbox"), r = box.getBoundingClientRect();
+ if (r.top < 0 || r.bottom > innerHeight) { box.scrollIntoView({behavior:"smooth", block:"center"}); await new Promise(r => setTimeout(r, 500)); }
+ await zoomToCountry(cid);
+ paths && paths.classed("sel", d => d.id === cid);
+ setTimeout(() => openCountry(cid), 350);
+}
 
 /* ---------- panel ---------- */
 let curC = null, curTab = "";
@@ -322,7 +340,7 @@ $("wSpin").onclick = () => {
   $("wRes").innerHTML = `<div class="note">Tonight you're eating</div><h3>${esc(c.c)}</h3><button type="button" class="pri" data-go="${c.id}">See the spots</button>`;
  }, reduce ? 50 : 4300);
 };
-$("wRes").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { closeWheel(); openCountry(b.dataset.go); } });
+$("wRes").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { closeWheel(); flyToCountry(b.dataset.go); } });
 
 /* ---------- data ---------- */
 function refresh(){ renderAcct(); renderLabels(); renderList(); paintMap(); renderPassport(); if (curC) renderPanel(); }
