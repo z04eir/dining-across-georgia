@@ -91,6 +91,16 @@ async function drawMap(){
   const topo = await (await fetch("world.json")).json();
   const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== "010");
   feats.forEach(f => { if (f.id === "376") { f.id = "275"; f.properties.name = "Palestine"; } });
+  // Hawaii gets its own shape: lift its islands out of the United States.
+  const us = feats.find(f => f.id === "840");
+  if (us && us.geometry.type === "MultiPolygon") {
+   const isHI = poly => { const [x, y] = poly[0][0]; return x < -154 && x > -161 && y > 18 && y < 23; };
+   const hiPolys = us.geometry.coordinates.filter(isHI);
+   if (hiPolys.length) {
+    us.geometry = { type: "MultiPolygon", coordinates: us.geometry.coordinates.filter(p => !isHI(p)) };
+    feats.push({ type: "Feature", id: "HI", properties: { name: "Hawaii" }, geometry: { type: "MultiPolygon", coordinates: hiPolys } });
+   }
+  }
   const el = $("map"), W = el.clientWidth, H = el.clientHeight;
   const proj = d3.geoNaturalEarth1().fitExtent([[8,8],[W-8,H-8]], {type:"FeatureCollection",features:feats});
   const path = d3.geoPath(proj); gPath = path; feats.forEach(f => featById[f.id] = f);
