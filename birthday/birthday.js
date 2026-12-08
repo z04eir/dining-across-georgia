@@ -34,7 +34,7 @@
   const img = document.createElementNS(NS, "image");
   img.setAttribute("href", "birthday/photo.jpg"); img.setAttribute("class", "bdayimg");
   // Photo is 390x695; her face is centred at about (63%, 29%). Put the face in the middle of India, a bit enlarged.
-  const w = (x1 - x0) * 1.5, h = w * 695 / 390, cx = x0 + (x1 - x0) * 0.42, cy = y0 + (y1 - y0) * 0.40;
+  const w = (x1 - x0) * 1.1, h = w * 695 / 390, cx = x0 + (x1 - x0) * 0.42, cy = y0 + (y1 - y0) * 0.36;
   img.setAttribute("x", cx - 0.63 * w); img.setAttribute("y", cy - 0.29 * h); img.setAttribute("width", w); img.setAttribute("height", h);
   img.setAttribute("preserveAspectRatio", "none"); img.setAttribute("clip-path", "url(#bdayClip)");
   const india = document.querySelector(`#map path[data-id="${INDIA}"]`);
