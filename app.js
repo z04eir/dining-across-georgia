@@ -90,7 +90,7 @@ async function drawMap(){
  try {
   const topo = await (await fetch("world.json")).json();
   const feats = topojson.feature(topo, topo.objects.countries).features.filter(f => f.id !== "010");
-  feats.forEach(f => { if (f.id === "376") { f.id = "275"; f.properties.name = "Palestine"; } });
+  // world.json already has Occupied Palestine as one shape on the 1923 Mandate outline (see scripts/build_world.js).
   // Hawaii gets its own shape: lift its islands out of the United States.
   const us = feats.find(f => f.id === "840");
   if (us && us.geometry.type === "MultiPolygon") {
