@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eat the World, Georgia</title>
+<meta name="description" content="An interactive world map of authentic international restaurants around metro Atlanta and Georgia, with Zoheir's reviews and photos. Sign in to keep your own food passport.">
+<meta property="og:title" content="Eat the world without leaving Georgia">
+<meta property="og:description" content="Zoheir's map of the most authentic international food in metro Atlanta and Athens.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <div class="acct" id="acct"></div>
+ <div class="top">
+  <div><h1>Eat the world without leaving Georgia</h1>
+  <p id="intro">Zoheir's food blog: eating around the world without leaving Georgia. Tap a red country for the most authentic, best-rated spots across metro Atlanta and Athens, with regional picks for the big cuisines and the dishes to order. Green means Zoheir has eaten there, with a review and photos.</p></div>
+  <div class="prog"><div class="stamp" id="stat">0<small>of 0 countries tried</small></div>
+  <button class="pri" id="spinBtn" type="button">Spin the wheel</button></div>
+ </div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:20px"><div class="wrap">
+ <div class="mapbox"><svg id="map" role="img" aria-label="World map of cuisines available around Atlanta"></svg>
+  <div class="loading" id="mapLoad">Loading the map…</div>
+  <div class="mapctl"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zre" aria-label="Reset zoom">⟲</button></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>Great spot nearby</span><span><i style="background:var(--green)"></i><span id="legGreen">Zoheir has eaten here</span></span><span><i style="background:var(--land)"></i>No standout spot yet</span></div>
+  <div class="tip" id="tip"></div>
+ </div>
+ <div class="bar">
+  <input type="search" id="q" placeholder="Search a country, dish or restaurant" aria-label="Search">
+  <select id="zone" aria-label="Area"><option value="">Anywhere in metro</option><option value="cobb">Near Marietta (Cobb)</option><option value="buhi">Buford Hwy, Chamblee, Doraville</option><option value="gwinnett">Gwinnett (Norcross, Duluth, Lawrenceville)</option><option value="dekalb">DeKalb (Decatur, Clarkston, Stone Mtn)</option><option value="itp">In town (inside I-285)</option><option value="north">North (Roswell, Alpharetta)</option><option value="south">South side</option><option value="athens">Athens</option></select>
+  <label class="chk"><input type="checkbox" id="untried"> <span id="hideLbl">Hide countries Zoheir has tried</span></label>
+  <label class="chk" title="Fully halal or partly halal, checked on Zabihah"><input type="checkbox" id="halal"> Only halal places ☪</label>
+ </div>
+ <div id="list"></div>
+ <details class="crit"><summary>How spots are picked</summary>
+  <ol>
+   <li><b>Authentic first.</b> The kitchen cooks its own country's food, usually run by people from there and busy with that community. Fusion and pan-"Mediterranean" menus are left out unless nothing else exists.</li>
+   <li><b>Highly rated.</b> Ranked by Google rating weighted by how many reviews back it up (Dec 2026), so a 4.8 with 1,500 reviews beats a 5.0 with 12.</li>
+   <li><b>Vouched for.</b> Recommended by people from that diaspora on Reddit and community guides, or by critics (Michelin, AJC, Atlanta Magazine, The Infatuation).</li>
+   <li><b>Whole metro, equal footing.</b> Marietta to Lawrenceville to Stone Mountain to Jonesboro, with no bonus for being in town.</li>
+  </ol>
+  <p class="note">Big cuisines get a "Best overall" list plus regional tabs, such as South Indian or Gujarati. Restaurants change, so check hours before you go.</p>
+ </details>
+</div></section>
+
+<section class="band" id="passport" style="background:var(--card)"><div class="wrap">
+ <h2 id="pTitle">Zoheir's food passport</h2><p class="note" id="pnote">Every place Zoheir has reviewed, newest first.</p>
+ <div class="grid" id="pgrid"></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Reviews and photos by Zoheir. Your own visits are private to you. Restaurants change, so check hours before you go.</div></footer>
+
+<aside id="panel" aria-hidden="true" aria-label="Country details"></aside>
+
+<div class="modal" id="logM" role="dialog" aria-modal="true" aria-labelledby="logT"><div class="mcard">
+ <h2 id="logT">Log a visit</h2><p class="note" id="logSub"></p>
+ <form id="logF">
+  <label>Date<input type="date" id="fDate" required></label>
+  <div><b>Rating</b><div class="rate" id="fRate"></div></div>
+  <label>Review<textarea id="fText" rows="4" maxlength="4000" placeholder="How was it? Would you go back?"></textarea></label>
+  <label>Favorite dishes<input id="fFav" type="text" maxlength="300" placeholder="e.g. Nihari, Mughlai fried rice"></label>
+  <label>Also ordered<input id="fAlso" type="text" maxlength="300" placeholder="e.g. Naan, mango lassi"></label>
+  <label>Photos<input type="file" id="fPh" accept="image/*" multiple></label>
+  <div class="thumbs" id="fThumbs"></div>
+  <div class="status" id="fStat" aria-live="polite"></div>
+  <div class="acts"><button class="pri" type="submit" id="fSave">Save visit</button><button type="button" id="fCancel">Cancel</button><button type="button" id="fDel" style="margin-left:auto;border-color:var(--line)">Delete</button></div>
+ </form>
+</div></div>
+
+<div class="modal" id="authM" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="mcard">
+ <div class="ph" style="position:static"><h2 id="aT">Keep your own food passport</h2><button class="x" type="button" id="aClose" aria-label="Close">×</button></div>
+ <p class="note">Sign in to log the places you've eaten, with stars, notes and photos. Only you can see your visits.</p>
+ <form id="authF">
+  <button type="button" class="gbtn" id="gBtn" hidden>Continue with Google</button>
+  <div class="or" id="aOr" hidden>or</div>
+  <label>Email<input type="email" id="aEmail" required autocomplete="email" placeholder="you@example.com"></label>
+  <button class="pri" type="submit" id="aSend" style="justify-content:center">Email me a sign-in link</button>
+  <div class="status" id="aStat" aria-live="polite"></div>
+ </form>
+</div></div>
+
+<div class="modal" id="wheelM" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="mcard">
+ <div class="ph" style="position:static"><h2 id="wT">Where are we eating?</h2><button class="x" type="button" id="wClose" aria-label="Close">×</button></div>
+ <div class="bar" style="margin:8px 0"><label class="chk"><input type="checkbox" id="wUntried" checked> Only countries not tried yet</label><label class="chk"><input type="checkbox" id="wNear"> Only with a spot near Marietta</label></div>
+ <div class="wheelbox"><div class="pointer"></div><svg id="wheel" viewBox="-110 -110 220 220"></svg></div>
+ <div class="result" id="wRes" aria-live="polite"></div>
+ <div class="acts" style="justify-content:center"><button class="pri" type="button" id="wSpin">Spin</button></div>
+</div></div>
+
+<div class="lightbox" id="lb" role="dialog" aria-label="Photo"><img alt="Visit photo"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
