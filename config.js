@@ -3,6 +3,6 @@
 window.SITE = {
   SUPABASE_URL: "https://osnsojpuzmkicnchzgru.supabase.co",     // e.g. "https://abcdefgh.supabase.co"
   SUPABASE_ANON_KEY: "sb_publishable_8yUG5p2woyAtjPyQqlObjA_1z7rA4Yy",  // Supabase > Project Settings > API Keys > anon public
-  GOOGLE_SIGN_IN: true, > Authentication > Sign In / Providers
+  GOOGLE_SIGN_IN: true,
   OWNER_NAME: "Zoheir"
 };
