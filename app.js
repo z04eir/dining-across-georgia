@@ -114,7 +114,7 @@ async function drawMap(){
   zoom = d3.zoom().scaleExtent([1,14]).translateExtent([[0,0],[W,H]]).on("zoom", e => { g.attr("transform", e.transform); dots.attr("r", 4.5 / e.transform.k); });
   svg.call(zoom);
   $("mapLoad").remove(); paintMap();
-  if (window.onMapReady) window.onMapReady();
+  if (window.onMapReady) try { window.onMapReady(); } catch (e) { console.error(e); }
  } catch (err) { $("mapLoad").textContent = "The map couldn't load. The country list below still works."; }
 }
 function tip(e, d){
@@ -131,6 +131,8 @@ function paintMap(){
 }
 $("zin").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1.6);
 $("zout").onclick = () => zoom && svg.transition().call(zoom.scaleBy, 1/1.6);
+// Small hooks for add-ons such as birthday/birthday.js.
+window.mapApi = { feature: id => featById[id], path: () => gPath, ready: () => !!paths, fly: id => flyToCountry(id) };
 $("zre").onclick = () => { clearPulse(); zoom && svg.transition().call(zoom.transform, d3.zoomIdentity); };
 // Zoom the map onto one country. For countries in several pieces (USA, France...), frame the biggest piece.
 function zoomToCountry(cid){

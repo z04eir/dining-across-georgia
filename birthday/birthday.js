@@ -23,12 +23,12 @@
  top.parentNode.insertBefore(b, top.nextSibling);
 
  function paint(){
-  const f = featById[INDIA]; if (!f || document.querySelector("#map .bdayimg")) return;
+  const api = window.mapApi, f = api && api.feature(INDIA), gPath = api && api.path(); if (!f || !gPath || document.querySelector("#map .bdayimg")) return;
   let main = f;
   if (f.geometry.type === "MultiPolygon") main = f.geometry.coordinates.map(c => ({type:"Polygon", coordinates:c})).reduce((a,b) => gPath.area(b) > gPath.area(a) ? b : a);
   const d = gPath(f), [[x0,y0],[x1,y1]] = gPath.bounds(main);
-  const NS = "http://www.w3.org/2000/svg";
-  let defs = document.querySelector("#map defs"); if (!defs) { defs = document.createElementNS(NS, "defs"); $("map").prepend(defs); }
+  const NS = "http://www.w3.org/2000/svg", map = document.getElementById("map");
+  let defs = document.querySelector("#map defs"); if (!defs) { defs = document.createElementNS(NS, "defs"); map.prepend(defs); }
   const cp = document.createElementNS(NS, "clipPath"); cp.id = "bdayClip";
   const cpp = document.createElementNS(NS, "path"); cpp.setAttribute("d", d); cp.appendChild(cpp); defs.appendChild(cp);
   const img = document.createElementNS(NS, "image");
@@ -39,6 +39,6 @@
   india.parentNode.insertBefore(img, india.nextSibling);
  }
  window.onMapReady = paint;
- if (typeof paths !== "undefined" && paths) paint();
- b.querySelector("button").onclick = () => flyToCountry(INDIA);
+ if (window.mapApi && mapApi.ready()) paint();
+ b.querySelector("button").onclick = () => window.mapApi && mapApi.fly(INDIA);
 })();
