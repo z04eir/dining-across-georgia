@@ -32,7 +32,10 @@ input,select,textarea{font:16px Figtree,sans-serif;min-height:44px;padding:8px 1
 .bar input[type=search]{flex:1 1 220px}
 label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.cc{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden;min-height:110px}
+.cc .flag{width:100%;height:100%;object-fit:cover;display:block;border-right:1px solid var(--line)}
+.cc .cct{padding:12px 14px;align-self:center;min-width:0}
+.cc:not(:has(.flag)) .cct{grid-column:1/-1}
 .cc:hover{border-color:var(--red)}.cc:focus-visible{outline:3px solid var(--teal)}
 .cc b{font-family:Fraunces,serif;font-size:19px;display:block}.cc span{color:var(--mute);font-size:14px}
 .cc.tried{background:var(--greenbg);border-color:var(--green)}.cc.tried b::after{content:" ✓";color:var(--green)}
@@ -70,6 +73,7 @@ label.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:
 #wheel{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.15,.85,.2,1)}
 .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
 .result{text-align:center;min-height:80px}.result h3{font-size:28px;margin:6px 0}
+#list .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
 #passport .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .pcard{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}.pcard img{width:100%;height:170px;object-fit:cover;display:block}
 .pcard div{padding:12px 14px}.empty{color:var(--mute);padding:20px;border:1.5px dashed var(--line);border-radius:16px;text-align:center}

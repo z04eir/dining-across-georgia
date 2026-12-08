@@ -73,7 +73,7 @@ function renderList(){
  const order = ["Americas","Caribbean","Africa","Middle East","Europe","Central Asia","South Asia","Southeast Asia","East Asia","Oceania"];
  const html = order.filter(r => regs[r]).map(r => `<div class="reg">${r}</div><div class="grid">` + regs[r].sort((a,b)=>a.c.localeCompare(b.c)).map(c => {
    const n = new Set(allSpots(c).filter(s => (!z || s.z === z) && (!hal || s.h)).map(s => s.key)).size, rg = (c.regions||[]).length;
-   return `<button class="cc ${triedCountry(c.id)?"tried":""}" data-c="${c.id}"><b>${esc(c.c)}</b><span>${n}${hal?" halal":""} spot${n>1?"s":""}${rg&&!hal?` · ${rg} regional styles`:""} · ${esc(c.dishes[0][0])}</span></button>`;
+   return `<button class="cc ${triedCountry(c.id)?"tried":""}" data-c="${c.id}">${window.FLAG&&FLAG[c.id]?`<img class="flag" src="flags/${FLAG[c.id]}.svg" alt="" loading="lazy">`:""}<div class="cct"><b>${esc(c.c)}</b><span>${n}${hal?" halal":""} spot${n>1?"s":""}${rg&&!hal?` · ${rg} regional styles`:""} · ${esc(c.dishes[0][0])}</span></div></button>`;
  }).join("") + `</div>`).join("");
  $("list").innerHTML = html || `<div class="empty">Nothing matches. Try another search or area.</div>`;
  const t = C.filter(c => triedCountry(c.id)).length;
