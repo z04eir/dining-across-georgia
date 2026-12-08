@@ -114,6 +114,7 @@ async function drawMap(){
   zoom = d3.zoom().scaleExtent([1,14]).translateExtent([[0,0],[W,H]]).on("zoom", e => { g.attr("transform", e.transform); dots.attr("r", 4.5 / e.transform.k); });
   svg.call(zoom);
   $("mapLoad").remove(); paintMap();
+  if (window.onMapReady) window.onMapReady();
  } catch (err) { $("mapLoad").textContent = "The map couldn't load. The country list below still works."; }
 }
 function tip(e, d){
