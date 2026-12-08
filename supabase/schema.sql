@@ -107,3 +107,18 @@ create policy "add own private photos" on storage.objects for insert to authenti
 drop policy if exists "delete own private photos" on storage.objects;
 create policy "delete own private photos" on storage.objects for delete to authenticated
   using (bucket_id = 'private' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- Owner also needs to "see" blog files through the API to delete them.
+drop policy if exists "owner reads blog photos" on storage.objects;
+create policy "owner reads blog photos" on storage.objects for select to authenticated
+  using (bucket_id = 'blog' and auth.uid() = public.site_owner());
+
+-- 5. API access (explicit, in case the project doesn't grant it automatically).
+grant usage on schema public to anon, authenticated;
+grant select on public.site to anon, authenticated;
+grant select on public.visits to anon, authenticated;
+grant insert, update, delete on public.visits to authenticated;
+grant select on public.profiles to authenticated;
+grant update (display_name) on public.profiles to authenticated;
+revoke insert, update, delete on public.site from anon, authenticated;
+grant execute on function public.site_owner() to anon, authenticated;
