@@ -137,7 +137,7 @@ function zoomToCountry(cid){
  let shape = f;
  if (f.geometry.type === "MultiPolygon") shape = f.geometry.coordinates.map(c => ({type:"Polygon", coordinates:c})).reduce((a,b) => gPath.area(b) > gPath.area(a) ? b : a);
  const [[x0,y0],[x1,y1]] = gPath.bounds(shape), el = $("map"), W = el.clientWidth, H = el.clientHeight;
- const k = Math.max(1, Math.min(8, 0.55 / Math.max((x1-x0)/W, (y1-y0)/H)));
+ const k = Math.max(1, Math.min(14, 0.55 / Math.max((x1-x0)/W, (y1-y0)/H)));
  // On wide screens the details panel covers the right side, so centre the country in the part left uncovered.
  const mr = el.getBoundingClientRect(), panelLeft = innerWidth - Math.min(520, innerWidth);
  const cx = innerWidth > 900 && panelLeft < mr.right ? Math.max(W*0.25, (panelLeft - mr.left) / 2) : W/2;
